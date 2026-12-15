@@ -3,4 +3,3 @@
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
 
-// Esto no permite que se rompa el codigo al recargar una pagina interna
