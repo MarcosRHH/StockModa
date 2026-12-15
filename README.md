@@ -41,8 +41,12 @@ docker compose up --build
 Frontend http://localhost:8080 · API http://localhost:3000. Levanta PostgreSQL, el backend y el frontend; la base se
 guarda en el volumen `pgdata` y las fotos en Cloudinary.
 
-# Para acceder a la base de datos en docker desktop
+## Para acceder a la base de datos en docker desktop
 docker exec -it stockmoda-db-1 psql -U postgres -d stockmoda
+
+## Eliminar base de datos de docker para crearla nuevamente
+docker compose down -v
+docker compose up -d db 
 
 ## Con Kubernetes
 
