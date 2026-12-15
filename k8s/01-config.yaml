@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stockmoda-config
+  namespace: stockmoda
+data:
+  PORT: "3000"
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_USER: postgres
+  DB_NAME: stockmoda
+  FRONTEND_URL: http://stockmoda.local
+  CORS_ORIGIN: http://stockmoda.local
+  BLOQUEO_SEGUNDOS: "30"
+  TRUST_PROXY: "true"
+  RESET_LINK_IN_RESPONSE: "true"
+---
+# Valores de ejemplo. NO subir credenciales reales a GitHub: reemplazarlas al desplegar
+# (ver k8s/README.md, paso "Credenciales").
+apiVersion: v1
+kind: Secret
+metadata:
+  name: stockmoda-secret
+  namespace: stockmoda
+type: Opaque
+stringData:
+  JWT_SECRET: cambiar-este-secreto-en-produccion
+  DB_PASSWORD: postgres
+  CLOUDINARY_URL: cloudinary://API_KEY:API_SECRET@CLOUD_NAME

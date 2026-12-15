@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: stockmoda
+  namespace: stockmoda
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 3m   # permite subir fotos de hasta 2 MB
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: stockmoda.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend, port: { number: 80 } }
+    - host: api.stockmoda.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: backend, port: { number: 3000 } }

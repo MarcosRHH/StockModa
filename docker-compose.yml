@@ -1,0 +1,51 @@
+# Todo con un comando:  docker compose up --build
+#   Frontend: http://localhost:8080    API: http://localhost:3000    Swagger: http://localhost:3000/docs
+# Variables (opcional): copiar .env.example a .env en esta carpeta y completar CLOUDINARY_URL.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stockmoda
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5433:5432"            # solo para desarrollo (permite conectar el backend que corre fuera de Docker)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d stockmoda"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_NAME: stockmoda
+      CLOUDINARY_URL: ${CLOUDINARY_URL:-}      # fotos de productos (Cloudinary)
+      JWT_SECRET: ${JWT_SECRET:-cambiar-este-secreto}
+      FRONTEND_URL: http://localhost:8080
+      CORS_ORIGIN: http://localhost:8080
+      BLOQUEO_SEGUNDOS: "30"
+      RESET_LINK_IN_RESPONSE: "true"           # demo sin correo; con SMTP real poner "false" y definir SMTP_*
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3000
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
