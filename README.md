@@ -1,3 +1,4 @@
+# DESARROLLO WEB BACKEND
 # StockModa — Sistema de control de inventarios para venta de ropa
 
 Proyecto final: **React** (frontend) + **NestJS** (backend).
